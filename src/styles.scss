@@ -1,0 +1,389 @@
+@use '@angular/material' as mat;
+
+// ===================================================
+// CUSTOM MATERIAL THEME
+// ===================================================
+$primary-palette: (
+  50: #ede7ff,
+  100: #d1c4fd,
+  200: #b39dfc,
+  300: #9575fa,
+  400: #7e5cf8,
+  500: #6C5CE7,
+  600: #6454d9,
+  700: #5748c9,
+  800: #4b3db8,
+  900: #362b9a,
+  A100: #d1c4fd,
+  A200: #b39dfc,
+  A400: #7e5cf8,
+  A700: #5748c9,
+  contrast: (
+    50: rgba(0,0,0,0.87),
+    100: rgba(0,0,0,0.87),
+    200: rgba(0,0,0,0.87),
+    300: rgba(0,0,0,0.87),
+    400: white,
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+  )
+);
+
+html {
+  @include mat.theme((
+    color: (
+      theme-type: light,
+      primary: mat.$violet-palette,
+      tertiary: mat.$cyan-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+// ===================================================
+// CSS VARIABLES - LIGHT THEME
+// ===================================================
+:root, body.theme-light {
+  --primary-color: #6C5CE7;
+  --primary-dark: #5748c9;
+  --primary-gradient: linear-gradient(135deg, #6C5CE7 0%, #a29bfe 100%);
+  --primary-bg-light: rgba(108, 92, 231, 0.08);
+
+  --bg-primary: #f8f9fc;
+  --bg-secondary: #f0f2f8;
+
+  --card-bg: #ffffff;
+  --card-hover: #f5f5f8;
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --card-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  --sidebar-bg: #ffffff;
+  --toolbar-bg: rgba(248, 249, 252, 0.92);
+
+  --border-color: #e8eaf0;
+
+  --text-primary: #1a1d2e;
+  --text-secondary: #6b7280;
+
+  --error-color: #F44336;
+  --success-color: #00B894;
+  --warning-color: #FDCB6E;
+  --info-color: #0984E3;
+}
+
+// ===================================================
+// CSS VARIABLES - DARK THEME
+// ===================================================
+body.theme-dark, [data-theme="dark"] {
+  --primary-color: #a29bfe;
+  --primary-dark: #6C5CE7;
+  --primary-gradient: linear-gradient(135deg, #6C5CE7 0%, #a29bfe 100%);
+  --primary-bg-light: rgba(162, 155, 254, 0.12);
+
+  --bg-primary: #0f1117;
+  --bg-secondary: #161b27;
+
+  --card-bg: #1a1f2e;
+  --card-hover: #1f2537;
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+  --card-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.4);
+
+  --sidebar-bg: #161b27;
+  --toolbar-bg: rgba(15, 17, 23, 0.92);
+
+  --border-color: #2a3042;
+
+  --text-primary: #e8eaf0;
+  --text-secondary: #8892a4;
+
+  --error-color: #FF5252;
+  --success-color: #69F0AE;
+  --warning-color: #FFD740;
+  --info-color: #40C4FF;
+}
+
+// ===================================================
+// GLOBAL RESET & BASE
+// ===================================================
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', 'Roboto', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+// ===================================================
+// MATERIAL OVERRIDES
+// ===================================================
+.mat-mdc-card {
+  background: var(--card-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+.mat-mdc-dialog-container {
+  background: var(--card-bg) !important;
+  border-radius: 20px !important;
+  color: var(--text-primary) !important;
+
+  h2 { color: var(--text-primary) !important; }
+}
+
+.custom-dialog .mat-mdc-dialog-container {
+  border-radius: 20px !important;
+  overflow: hidden;
+}
+
+// Espaçamento padrão entre campos empilhados em formulários de diálogo
+mat-dialog-content {
+  .mat-mdc-form-field {
+    display: block;
+    margin-bottom: 12px;
+
+    &:last-child { margin-bottom: 0; }
+  }
+
+  .form-row {
+    margin-bottom: 12px;
+
+    .mat-mdc-form-field { margin-bottom: 0; }
+  }
+}
+
+.mat-mdc-menu-panel {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--card-shadow-hover) !important;
+}
+
+.mat-mdc-menu-item {
+  color: var(--text-primary) !important;
+  &:hover { background: var(--card-hover) !important; }
+}
+
+.mat-mdc-form-field {
+  .mat-mdc-text-field-wrapper { background: var(--card-bg) !important; }
+  .mat-mdc-form-field-flex { background: transparent !important; }
+
+  // ── Input text (typed value) ──────────────────────────────────────────────
+  --mdc-outlined-text-field-input-text-color: var(--text-primary);
+  --mdc-filled-text-field-input-text-color: var(--text-primary);
+  --mat-form-field-container-text-color: var(--text-primary);
+
+  // ── Label ─────────────────────────────────────────────────────────────────
+  --mdc-outlined-text-field-label-text-color: var(--text-secondary);
+  --mdc-filled-text-field-label-text-color: var(--text-secondary);
+  --mdc-outlined-text-field-focus-label-text-color: var(--primary-color);
+  --mdc-filled-text-field-focus-label-text-color: var(--primary-color);
+  --mdc-outlined-text-field-hover-label-text-color: var(--text-primary);
+
+  // ── Placeholder ───────────────────────────────────────────────────────────
+  --mat-form-field-container-placeholder-color: var(--text-secondary);
+
+  // ── Icons prefix/suffix ───────────────────────────────────────────────────
+  --mat-form-field-leading-icon-color: var(--text-secondary);
+  --mat-form-field-trailing-icon-color: var(--text-secondary);
+  --mat-form-field-focus-leading-icon-color: var(--primary-color);
+  --mat-form-field-focus-trailing-icon-color: var(--primary-color);
+
+  // ── Hint / error ──────────────────────────────────────────────────────────
+  --mat-form-field-hint-text-color: var(--text-secondary);
+  --mdc-outlined-text-field-error-label-text-color: var(--error-color);
+  --mdc-filled-text-field-error-label-text-color: var(--error-color);
+
+  // ── Disabled ──────────────────────────────────────────────────────────────
+  --mdc-outlined-text-field-disabled-input-text-color: var(--text-secondary);
+  --mdc-filled-text-field-disabled-input-text-color: var(--text-secondary);
+
+  // ── Force correct colors on native elements ───────────────────────────────
+  input, textarea, .mat-mdc-select-value-text, .mat-mdc-select-placeholder {
+    color: var(--text-primary) !important;
+  }
+  input, textarea { caret-color: var(--primary-color); }
+
+  // ── LABEL SEMPRE DENTRO DO INPUT ─────────────────────────────────────────
+  // Espaço extra no topo do infix para a label + valor abaixo, separados
+  .mat-mdc-form-field-infix {
+    padding-top: 22px !important;
+    padding-bottom: 8px !important;
+    min-height: 56px !important;
+  }
+
+  // Label no estado flutuante (floatLabel: 'always' mantém sempre aqui):
+  // fica dentro da caixa no topo — NÃO sobre/fora da borda
+  .mdc-floating-label--float-above {
+    top: 10px !important;
+    transform: scale(0.75) translateX(0) !important;
+    // sem translateY negativo: não sai da caixa
+  }
+
+  // Fecha o gap no topo da borda (notch) para a label não "quebrar" a borda
+  .mdc-notched-outline__notch {
+    border-top: 1px solid var(--border-color) !important;
+    padding: 0 4px !important;
+  }
+
+  // Todos os ícones e textos de prefix/suffix ficam alinhados com o valor
+  .mat-mdc-form-field-icon-prefix,
+  .mat-mdc-form-field-icon-suffix,
+  .mat-mdc-form-field-text-prefix,
+  .mat-mdc-form-field-text-suffix {
+    align-self: flex-end !important;
+    padding-bottom: 8px !important;
+  }
+
+}
+
+// Quando focado, a borda do notch usa a cor primária
+.mat-mdc-form-field.mat-focused {
+  .mdc-notched-outline__notch {
+    border-top: 2px solid var(--primary-color) !important;
+  }
+  .mdc-floating-label--float-above {
+    color: var(--primary-color) !important;
+  }
+}
+
+// Quando com erro, a borda do notch usa a cor de erro
+.mat-mdc-form-field.mat-form-field-invalid {
+  .mdc-notched-outline__notch {
+    border-top: 1px solid var(--error-color) !important;
+  }
+  .mdc-floating-label--float-above {
+    color: var(--error-color) !important;
+  }
+}
+
+.mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-notched-outline__leading,
+.mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-notched-outline__notch,
+.mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-notched-outline__trailing {
+  border-color: var(--border-color) !important;
+}
+
+.mat-mdc-select {
+  --mat-select-trigger-text-color: var(--text-primary);
+  --mat-select-placeholder-text-color: var(--text-secondary);
+  --mat-select-arrow-foreground-color: var(--text-secondary);
+  --mat-select-focused-arrow-color: var(--primary-color);
+  .mat-mdc-select-value { color: var(--text-primary) !important; }
+  .mat-mdc-select-placeholder { color: var(--text-secondary) !important; }
+  .mat-mdc-select-arrow { color: var(--text-secondary) !important; }
+}
+
+.mat-mdc-select-panel {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 12px !important;
+}
+
+.mat-mdc-option {
+  color: var(--text-primary) !important;
+  --mat-option-label-text-color: var(--text-primary);
+  &:hover { background: var(--card-hover) !important; }
+}
+
+.mat-datepicker-content {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 16px !important;
+  color: var(--text-primary) !important;
+
+  --mat-datepicker-calendar-date-text-color: var(--text-primary);
+  --mat-datepicker-calendar-body-label-text-color: var(--text-secondary);
+  --mat-datepicker-calendar-header-text-color: var(--text-primary);
+  --mat-datepicker-calendar-navigation-button-icon-color: var(--text-primary);
+  --mat-datepicker-calendar-period-button-text-color: var(--text-primary);
+}
+
+.mat-calendar-body-label { color: var(--text-secondary) !important; }
+.mat-calendar-table-header th { color: var(--text-secondary) !important; }
+.mat-calendar-body-cell-content { color: var(--text-primary) !important; }
+.mat-calendar-arrow { fill: var(--text-primary) !important; }
+.mat-calendar-next-button, .mat-calendar-previous-button { color: var(--text-primary) !important; }
+.mat-calendar-table-header-divider::after { background: var(--border-color) !important; }
+
+.mat-mdc-snack-bar-container {
+  border-radius: 12px !important;
+  margin-top: 16px !important;
+
+  &.success-snackbar {
+    --mdc-snackbar-container-color: #00B894;
+    --mdc-snackbar-supporting-text-color: white;
+    --mat-snack-bar-button-color: rgba(255,255,255,0.8);
+  }
+
+  &.error-snackbar {
+    --mdc-snackbar-container-color: #D63031;
+    --mdc-snackbar-supporting-text-color: white;
+    --mat-snack-bar-button-color: rgba(255,255,255,0.8);
+  }
+
+  &.warning-snackbar {
+    --mdc-snackbar-container-color: #FDCB6E;
+    --mdc-snackbar-supporting-text-color: #1a1d2e;
+    --mat-snack-bar-button-color: rgba(26,29,46,0.7);
+  }
+
+  &.info-snackbar {
+    --mdc-snackbar-container-color: #0984E3;
+    --mdc-snackbar-supporting-text-color: white;
+    --mat-snack-bar-button-color: rgba(255,255,255,0.8);
+  }
+}
+
+.mat-mdc-button-toggle-group {
+  border: 1px solid var(--border-color) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+
+.mat-mdc-button-toggle {
+  background: var(--card-bg) !important;
+  color: var(--text-secondary) !important;
+}
+
+.mat-mdc-button-toggle-checked {
+  background: var(--primary-bg-light) !important;
+  color: var(--primary-color) !important;
+}
+
+.mat-mdc-progress-bar {
+  border-radius: 4px;
+  height: 8px !important;
+  --mdc-linear-progress-track-color: var(--border-color);
+}
+
+.mat-sidenav-container { background: var(--bg-primary) !important; }
+.mat-sidenav-content { background: var(--bg-primary) !important; }
+
+// ===================================================
+// SCROLLBAR
+// ===================================================
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
+
+// ===================================================
+// UTILITY CLASSES
+// ===================================================
+.text-primary { color: var(--text-primary) !important; }
+.text-secondary { color: var(--text-secondary) !important; }
+.text-income { color: #00B894 !important; }
+.text-expense { color: #D63031 !important; }
+.text-primary-color { color: var(--primary-color) !important; }
+
+.bg-card { background: var(--card-bg) !important; }
+.border-rounded { border-radius: 16px !important; }

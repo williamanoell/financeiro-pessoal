@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">
+  <!-- Background bill shape -->
+  <rect x="16" y="80" width="544" height="352" rx="32" fill="#6C5CE7"/>
+  <!-- Inner highlight border -->
+  <rect x="32" y="96" width="512" height="320" rx="24" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="8"/>
+  <!-- Oval decorations (left and right of bill) -->
+  <ellipse cx="80" cy="256" rx="48" ry="60" fill="rgba(255,255,255,0.12)"/>
+  <ellipse cx="496" cy="256" rx="48" ry="60" fill="rgba(255,255,255,0.12)"/>
+  <!-- Dollar sign -->
+  <text x="175" y="305" font-size="160" font-family="Arial, Helvetica, sans-serif" fill="white" font-weight="900" text-anchor="middle">$</text>
+  <!-- Trend line going up-right -->
+  <polyline
+    points="300,360 355,280 405,315 470,195"
+    fill="none"
+    stroke="white"
+    stroke-width="22"
+    stroke-linecap="round"
+    stroke-linejoin="round"/>
+  <!-- Arrow head -->
+  <polyline
+    points="435,168 470,195 448,232"
+    fill="none"
+    stroke="white"
+    stroke-width="22"
+    stroke-linecap="round"
+    stroke-linejoin="round"/>
+</svg>
